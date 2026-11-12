@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { DocumentationLayout } from '../components/documentation/DocumentationLayout';
-import { OverviewPage } from './docs/OverviewPage';
-import { GuidePageRoute } from './docs/GuidePageRoute';
-import { SectionPageRoute } from './docs/SectionPageRoute';
+import { DocumentationLayout } from '@/components/layout/DocumentationLayout';
+import { OverviewPage } from './routes/OverviewPage';
+import { GuidePageRoute } from './routes/GuidePageRoute';
+import { SectionPageRoute } from './routes/SectionPageRoute';
 
 // Smart scroll handler for route and anchor navigation
 function ScrollHandler() {

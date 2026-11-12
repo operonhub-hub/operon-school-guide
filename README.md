@@ -1,174 +1,75 @@
-# Operon Documentation & User Guide
+# Operon School Guide
 
-A mobile-friendly, minimalistic, premium interactive user guide and documentation system for the **Operon School Management Platform**.
+Standalone documentation web application for the Operon school-management platform. This repository contains the guide site only; it is not the Operon product application.
 
----
+Built with Vite, React, TypeScript, Tailwind CSS, and React Router. It is deployable as a Netlify-compatible single-page application.
 
-## 1. Project Overview & Vision
+## Development
 
-The Operon Documentation project provides comprehensive, step-by-step guidance across the entire lifecycle of school operations on the Operon platform—from initial onboarding and institutional configuration to academic workflows, financial collections, staff administration, and parent communication.
-
-### Key Highlights
-- **Minimalist SaaS Aesthetic**: Clean interface, generous whitespace, high readability, and signature Operon blue accents.
-- **Multimodal Learning**: Combines numbered step instructions, zoomable screenshots, contextual visual annotations, and video walkthroughs.
-- **Structured Content Model**: Clean decoupling of documentation content data from UI rendering components.
-- **Responsive by Design**: Engineered for seamless experience across mobile phones, tablets, laptops, and wide desktop displays.
-
----
-
-## 2. Directory Architecture & Purpose
-
-```
-operon_guide_webdoc/
-├── public/
-│   └── documentation/
-│       ├── images/
-│       │   ├── original/           # Untouched raw source screenshots
-│       │   └── annotated/          # Annotated screenshots with highlights/callouts
-│       ├── videos/                 # Section-specific video walkthrough files
-│       │   ├── registration/
-│       │   ├── school-setup/
-│       │   ├── academic-management/
-│       │   ├── finance/
-│       │   ├── communication/
-│       │   └── administration/
-│       └── branding/
-│           └── operon/             # Official Operon brand assets (logos, badges)
-│
-├── src/
-│   ├── app/
-│   │   └── docs/                   # App routing & page layouts
-│   ├── components/
-│   │   └── documentation/          # Reusable documentation UI components
-│   │       ├── DocumentationLayout/
-│   │       ├── DocumentationSidebar/
-│   │       ├── DocumentationHeader/
-│   │       ├── GuidePage/
-│   │       ├── GuideSection/
-│   │       ├── GuideStep/
-│   │       ├── ScreenshotViewer/
-│   │       ├── VideoViewer/
-│   │       ├── ImageAnnotation/
-│   │       ├── TableOfContents/
-│   │       └── PreviousNextNavigation/
-│   ├── config/
-│   │   └── documentation/          # Sidebar navigation tree and site configuration
-│   ├── content/
-│   │   └── documentation/          # Decoupled guide content data modules
-│   │       ├── getting-started/
-│   │       ├── registration/
-│   │       ├── school-setup/
-│   │       ├── academic-management/
-│   │       ├── finance/
-│   │       ├── communication/
-│   │       └── administration/
-│   └── types/
-│       └── documentation/          # TypeScript contracts and data structures
-│
-├── artifacts/
-│   └── documentation/              # Design artifacts, annotations, verification reports
-│       ├── screenshots/
-│       ├── annotated/
-│       └── verification/
-│
-├── operon_video_guide/             # Pre-existing raw assets (preserved untouched)
-│   └── 1. Registration             # Original source walkthrough video
-└── README.md
+```bash
+npm install
+npm run dev
 ```
 
----
+The development server runs on `http://localhost:5173`.
 
-## 3. Source Repository vs. Production Assets Workflow
-
-### Source Material Repository (`operon_video_guide/`)
-- The `operon_video_guide/` directory at the project root is the **raw source material repository**.
-- **Rules**:
-  - Keep `operon_video_guide/` strictly at the project root.
-  - Do NOT move it into `public/`.
-  - Do NOT rename, modify, compress, delete, or reorganize its contents.
-  - New raw walkthrough videos will be added here gradually.
-
-### Asset Processing Workflow Pipeline
-
-```
-operon_video_guide/ (Raw source material)
-       ↓
-Video provided for analysis
-       ↓
-Workflow extracted & documented
-       ↓
-Relevant screenshots identified
-       ↓
-Screenshots annotated (dimming, markers, outlines)
-       ↓
-Final documentation assets prepared
-       ↓
-Only finalized assets copied/referenced into:
-  • public/documentation/videos/<section>/
-  • public/documentation/images/original/<section>/
-  • public/documentation/images/annotated/<section>/
+```bash
+npm test        # navigation and content-registry integrity checks
+npm run typecheck
+npm run build
+npm run preview # inspect a production build locally
 ```
 
----
+`npm run test:navigation` is an optional browser-level navigation check. Start `npm run dev` first; it launches headless Chrome and exercises links and hash scrolling against the local server.
 
-## 4. Production Asset & Content Guidelines
+## Repository layout
 
-### Where Original Screenshots Belong
-Place raw, unmodified screenshots extracted for production directly in:
-```
-public/documentation/images/original/<feature-or-section>/
-```
-*Rule: Source screenshots must remain completely untouched and preserved at their full original resolution.*
-
-### Where Annotated Screenshots Belong
-Place edited or annotated versions (with dimming, highlights, callout markers, or outlines) in:
-```
-public/documentation/images/annotated/<feature-or-section>/
-```
-*Rule: Never overwrite an original image with an annotated image.*
-
-### Where Videos Belong
-Place finalized local walkthrough video files (`.mp4`, `.webm`) into their respective feature subdirectories under:
-```
-public/documentation/videos/<section-name>/
-```
-Examples:
-- `public/documentation/videos/registration/registration-walkthrough.mp4`
-- `public/documentation/videos/school-setup/school-profile-overview.mp4`
-
-### Asset Naming Conventions
-Use clear, predictable, kebab-case naming:
-```
-registration/
-├── step-01-registration-page.png
-├── step-01-registration-page-annotated.png
-├── step-02-school-information.png
-├── step-02-school-information-annotated.png
-└── registration-walkthrough.mp4
+```text
+src/
+  app/            application shell and route-level components
+  assets/         bundled brand assets used by React
+  components/     reusable UI grouped by responsibility
+    layout/       header, sidebar, and application layout
+    navigation/   search, table of contents, and previous/next controls
+    content/      guide-page, section, step, and callout presentation
+    media/        image annotation, screenshot, and video viewers
+  config/         navigation tree (`navigation.ts`)
+  content/        guide definitions organised by product section
+  styles/         application stylesheet
+  types/          shared TypeScript contracts
+public/
+  documentation/  public runtime media; URL paths are a compatibility contract
+artifacts/        source screenshots, annotations, and visual verification output
+scripts/          repository utilities
+tests/            Node test-runner checks
 ```
 
----
+`operon_video_guide/`, if present, is raw source material. Keep it at the repository root and do not move, rename, or modify it as part of guide-site work.
 
-## 5. Documentation Content Structure
+## Content and navigation
 
-Guide content is decoupled from React UI components. Each guide definition adheres to the `Guide` interface (`src/types/documentation/guide.ts`):
+The navigation tree is defined in `src/config/navigation.ts`. It controls section ordering, labels, and the public `/docs/...` route paths.
 
-- **`title`**: Concise action title (e.g., *Register Your School*)
-- **`shortDescription`**: High-level summary of what the guide covers
-- **`whyItMatters`**: Institutional relevance and operational context
-- **`prerequisites`**: Required permissions or previous steps
-- **`steps`**: Array of ordered steps:
-  - `stepNumber`, `title`, `instruction`, `subSteps`
-  - `screenshot`: Object referencing original/annotated image, alt text, caption, and coordinate annotations
-  - `tip` & `warning` callouts
-- **`video`**: Optional video asset reference (`src`, `title`, `duration`)
-- **`relatedGuides`**, **`previousGuide`**, **`nextGuide`**: Seamless navigation links
+Guide modules live in `src/content/<section>/`. `src/content/index.ts` exports guides and maintains the content registry used by routing, search, and previous/next links. Preserve existing guide IDs, slugs, and route paths when editing content.
 
----
+To add a guide:
 
-## 6. Adding New Documentation Sections
+1. Add the guide module to the appropriate `src/content/<section>/` directory.
+2. Export and register it in `src/content/index.ts`.
+3. Add its navigation item to `src/config/navigation.ts` in the intended order.
+4. Add any finalized media using the conventions below.
+5. Run the validation commands before opening a pull request.
 
-1. **Update Navigation Config**: Add the section or guide item to `src/config/documentation/navigation.config.ts`.
-2. **Create Content Module**: Add the guide definition file under `src/content/documentation/<section>/<guide-slug>.ts`.
-3. **Register Guide**: Export and register the guide in `src/content/documentation/index.ts`.
-4. **Place Media Assets**: Add original/annotated screenshots to `public/documentation/images/` and walkthrough videos to `public/documentation/videos/`.
+## Media conventions
+
+Public runtime assets stay under `public/documentation/`. Their absolute URLs—for example, `/documentation/videos/registration/registration-walkthrough.mp4`—are intentionally unchanged and must remain stable.
+
+Use `artifacts/screenshots/` for raw screenshot source material, `artifacts/annotated/` for annotated counterparts, and `artifacts/verification/` for generated visual verification captures. Guide modules import the source and annotated screenshots from `artifacts/`; they are bundled by Vite. Do not overwrite raw screenshots with annotations.
+
+Use clear, predictable, kebab-case file names for newly created public media. Existing files retain their names to avoid breaking references.
+
+## Collaboration and deployment
+
+Use a feature branch, open a pull request, and require review before merging to `main`. Run `npm test`, `npm run typecheck`, `npm run build`, and `git diff --check` locally before review.
+
+`netlify.toml` and `public/_redirects` provide the SPA deployment configuration. Do not change them when making content-only updates.

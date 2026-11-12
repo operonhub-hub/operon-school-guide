@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:navigation": "node scripts/test-navigation.js"
   },
   "dependencies": {
     "lucide-react": "^1.16.0",

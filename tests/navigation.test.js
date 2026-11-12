@@ -6,7 +6,7 @@ import path from 'node:path';
 test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
   await t.test('1. Sidebar Navigation - Route Mapping Integrity', async () => {
     const navConfigContent = fs.readFileSync(
-      path.resolve('src/config/documentation/navigation.config.ts'),
+      path.resolve('src/config/navigation.ts'),
       'utf-8'
     );
     assert.match(navConfigContent, /welcome-to-operon/);
@@ -23,7 +23,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('2. Table of Contents - Semantic IDs and Anchors', async () => {
     const tocContent = fs.readFileSync(
-      path.resolve('src/components/documentation/TableOfContents/TableOfContents.tsx'),
+      path.resolve('src/components/navigation/TableOfContents.tsx'),
       'utf-8'
     );
     assert.match(tocContent, /id:\s*'introduction'/);
@@ -36,7 +36,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('3. GuidePage - Matching Section IDs and Sticky Clearance', async () => {
     const guidePageContent = fs.readFileSync(
-      path.resolve('src/components/documentation/GuidePage/GuidePage.tsx'),
+      path.resolve('src/components/content/GuidePage.tsx'),
       'utf-8'
     );
     assert.match(guidePageContent, /id="introduction"[^>]*scroll-mt-24/);
@@ -48,7 +48,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('4. GuideStep - Step Anchors Format', async () => {
     const guideStepContent = fs.readFileSync(
-      path.resolve('src/components/documentation/GuideStep/GuideStep.tsx'),
+      path.resolve('src/components/content/GuideStep.tsx'),
       'utf-8'
     );
     assert.match(guideStepContent, /id=\{stepId\}/);
@@ -63,7 +63,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('6. Classes & Subjects Guide Definition & 10 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/classes-and-subjects.ts'),
+      path.resolve('src/content/academic-management/classes-and-subjects.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'classes-and-subjects'/);
@@ -75,7 +75,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('7. Search Keywords Indexed for Classes & Subjects', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /classes-and-subjects/);
@@ -86,7 +86,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('8. Adding Teachers Guide Definition & 9 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/adding-teachers.ts'),
+      path.resolve('src/content/academic-management/adding-teachers.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'adding-teachers'/);
@@ -98,7 +98,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('9. Search Keywords Indexed for Adding Teachers', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /adding-teachers/);
@@ -109,7 +109,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('10. Adding Students & Bulk Upload Guide Definition & 11 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/adding-students.ts'),
+      path.resolve('src/content/academic-management/adding-students.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'adding-students'/);
@@ -121,7 +121,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('11. Search Keywords Indexed for Adding Students & Bulk Upload', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /adding-students/);
@@ -132,7 +132,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('12. Taking Attendance Guide Definition & 5 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/taking-attendance.ts'),
+      path.resolve('src/content/academic-management/taking-attendance.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'taking-attendance'/);
@@ -145,7 +145,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('13. Search Keywords Indexed for Taking Attendance', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /taking-attendance/);
@@ -156,7 +156,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('14. Assessments & Score Entry Guide Definition & 10 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/assessments-score-entry.ts'),
+      path.resolve('src/content/academic-management/assessments-score-entry.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'assessments-score-entry'/);
@@ -172,7 +172,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('15. Search Keywords Indexed for Assessments & Score Entry', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /assessments-score-entry/);
@@ -185,7 +185,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('16. Early Years Skills Assessment Guide Definition & 7 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/early-years-skills.ts'),
+      path.resolve('src/content/academic-management/early-years-skills.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'early-years-skills'/);
@@ -204,7 +204,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('17. Search Keywords Indexed for Early Years Skills Assessment', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /early-years-skills/);
@@ -216,7 +216,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('18. Report Cards & Grading Guide Definition & 8 Steps', async () => {
     const guideContent = fs.readFileSync(
-      path.resolve('src/content/documentation/academic-management/report-cards.ts'),
+      path.resolve('src/content/academic-management/report-cards.ts'),
       'utf-8'
     );
     assert.match(guideContent, /id:\s*'report-cards'/);
@@ -236,7 +236,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
 
   await t.test('19. Search Keywords Indexed for Report Cards & Grading', async () => {
     const searchContent = fs.readFileSync(
-      path.resolve('src/components/documentation/SearchModal/SearchModal.tsx'),
+      path.resolve('src/components/navigation/SearchModal.tsx'),
       'utf-8'
     );
     assert.match(searchContent, /report-cards/);
