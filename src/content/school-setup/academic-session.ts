@@ -8,11 +8,11 @@ import orig04 from '../../../artifacts/screenshots/academic-session/04-configure
 import orig05 from '../../../artifacts/screenshots/academic-session/05-session-configured.png';
 
 // Import annotated screenshots
-import anno01 from '../../../artifacts/annotated/academic-session/01-session-registry.png';
-import anno02 from '../../../artifacts/annotated/academic-session/02-initialize-session.png';
-import anno03 from '../../../artifacts/annotated/academic-session/03-session-active.png';
-import anno04 from '../../../artifacts/annotated/academic-session/04-configure-session.png';
-import anno05 from '../../../artifacts/annotated/academic-session/05-session-configured.png';
+import anno01 from '../../../artifacts/annotated/academic session and structure/01-session-registry.png';
+import anno02 from '../../../artifacts/annotated/academic session and structure/02-initialize-session.png';
+import anno03 from '../../../artifacts/annotated/academic session and structure/03-session-active.png';
+import anno04 from '../../../artifacts/annotated/academic session and structure/04-configure-session.png';
+import anno05 from '../../../artifacts/annotated/academic session and structure/05-session-configured.png';
 
 export const academicSessionGuide: Guide = {
   id: 'academic-session',

@@ -44,7 +44,7 @@ export const addingTeachersGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/adding-teachers-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/IREm5WUmgcg',
     title: 'Adding Teachers Setup Walkthrough',
     duration: '01:25',
     posterUrl: orig01,

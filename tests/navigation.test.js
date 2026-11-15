@@ -91,7 +91,7 @@ test('Documentation Navigation & Anchor Integrity Suite', async (t) => {
     );
     assert.match(guideContent, /id:\s*'adding-teachers'/);
     assert.match(guideContent, /title:\s*'Adding Teachers'/);
-    assert.match(guideContent, /adding-teachers-walkthrough\.mp4/);
+    assert.match(guideContent, /youtube\.com\/embed\/IREm5WUmgcg/);
     assert.match(guideContent, /stepNumber:\s*1/);
     assert.match(guideContent, /stepNumber:\s*9/);
   });

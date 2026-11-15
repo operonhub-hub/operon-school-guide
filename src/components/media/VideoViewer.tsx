@@ -12,6 +12,7 @@ export const VideoViewer: React.FC<VideoViewerProps> = ({ video, className = '' 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
+  const isYouTubeEmbed = video.src.startsWith('https://www.youtube.com/embed/');
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -75,85 +76,95 @@ export const VideoViewer: React.FC<VideoViewerProps> = ({ video, className = '' 
 
       {/* Video Container */}
       <div className="group relative aspect-video w-full bg-black">
-        <video
-          ref={videoRef}
-          src={video.src}
-          poster={video.posterUrl}
-          onTimeUpdate={handleTimeUpdate}
-          onEnded={() => setIsPlaying(false)}
-          onClick={togglePlay}
-          className="h-full w-full object-contain cursor-pointer"
-          playsInline
-        />
-
-        {/* Big Center Play Button Overlay (when paused) */}
-        {!isPlaying && (
-          <div
-            onClick={togglePlay}
-            className="absolute inset-0 flex cursor-pointer items-center justify-center bg-slate-950/40 backdrop-blur-xs transition-opacity"
-          >
-            <button
-              type="button"
-              className="flex h-16 w-16 items-center justify-center rounded-full bg-operon-600 text-white shadow-xl ring-4 ring-operon-600/30 transition-all duration-200 hover:scale-110 hover:bg-operon-500"
-              aria-label="Play video"
-            >
-              <Play className="h-7 w-7 fill-white translate-x-0.5" />
-            </button>
-          </div>
-        )}
-
-        {/* Floating Bottom Control Bar */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-          {/* Progress bar */}
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={progress}
-            onChange={handleSeek}
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-700 accent-operon-500"
+        {isYouTubeEmbed ? (
+          <iframe
+            src={video.src}
+            title={video.title || 'YouTube video'}
+            className="h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
           />
+        ) : (
+          <>
+            <video
+              ref={videoRef}
+              src={video.src}
+              poster={video.posterUrl}
+              onTimeUpdate={handleTimeUpdate}
+              onEnded={() => setIsPlaying(false)}
+              onClick={togglePlay}
+              className="h-full w-full cursor-pointer object-contain"
+              playsInline
+            />
 
-          <div className="mt-2 flex items-center justify-between text-xs text-white">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
+            {!isPlaying && (
+              <div
                 onClick={togglePlay}
-                className="rounded p-1.5 transition hover:bg-white/20"
-                aria-label={isPlaying ? 'Pause' : 'Play'}
+                className="absolute inset-0 flex cursor-pointer items-center justify-center bg-slate-950/40 backdrop-blur-xs transition-opacity"
               >
-                {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              </button>
-              <button
-                type="button"
-                onClick={restartVideo}
-                className="rounded p-1.5 transition hover:bg-white/20"
-                aria-label="Restart video"
-              >
-                <RotateCcw className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={toggleMute}
-                className="rounded p-1.5 transition hover:bg-white/20"
-                aria-label={isMuted ? 'Unmute' : 'Mute'}
-              >
-                {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              </button>
-            </div>
+                <button
+                  type="button"
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-operon-600 text-white shadow-xl ring-4 ring-operon-600/30 transition-all duration-200 hover:scale-110 hover:bg-operon-500"
+                  aria-label="Play video"
+                >
+                  <Play className="h-7 w-7 translate-x-0.5 fill-white" />
+                </button>
+              </div>
+            )}
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleFullscreen}
-                className="rounded p-1.5 transition hover:bg-white/20"
-                aria-label="Fullscreen"
-              >
-                <Maximize className="h-4 w-4" />
-              </button>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={progress}
+                onChange={handleSeek}
+                className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-700 accent-operon-500"
+              />
+
+              <div className="mt-2 flex items-center justify-between text-xs text-white">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    className="rounded p-1.5 transition hover:bg-white/20"
+                    aria-label={isPlaying ? 'Pause' : 'Play'}
+                  >
+                    {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={restartVideo}
+                    className="rounded p-1.5 transition hover:bg-white/20"
+                    aria-label="Restart video"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    className="rounded p-1.5 transition hover:bg-white/20"
+                    aria-label={isMuted ? 'Unmute' : 'Mute'}
+                  >
+                    {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="rounded p-1.5 transition hover:bg-white/20"
+                    aria-label="Fullscreen"
+                  >
+                    <Maximize className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </>
+        )}
       </div>
     </div>
   );
