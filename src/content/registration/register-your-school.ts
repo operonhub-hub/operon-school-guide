@@ -54,9 +54,9 @@ export const registerYourSchoolGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/registration/registration-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/w5cESHYU8mA',
     title: 'School Registration & Onboarding Walkthrough',
-    duration: '03:45',
+    duration: '01:39',
     posterUrl: orig01,
   },
   steps: [

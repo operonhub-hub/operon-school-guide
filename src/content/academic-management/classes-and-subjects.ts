@@ -46,7 +46,7 @@ export const classesAndSubjectsGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/classes-and-subjects-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/uFZWXOlIJRI',
     title: 'Classes & Subjects Setup Walkthrough',
     duration: '02:51',
     posterUrl: orig01,

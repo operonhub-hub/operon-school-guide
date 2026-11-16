@@ -54,7 +54,7 @@ export const reportCardsGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/report-cards-grading-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/zgstBaYrOXU',
     title: 'Report Cards & Grading Walkthrough',
     duration: '04:05',
     posterUrl: orig01,

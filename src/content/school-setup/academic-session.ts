@@ -36,9 +36,9 @@ export const academicSessionGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/school-setup/academic-session-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/pkJm4YY4WC8',
     title: 'Academic Session Setup Walkthrough',
-    duration: '02:40',
+    duration: '03:45',
     posterUrl: orig01,
   },
   steps: [

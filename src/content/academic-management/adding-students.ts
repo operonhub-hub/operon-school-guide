@@ -50,7 +50,7 @@ export const addingStudentsGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/adding-students-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/06aqgqyhxas',
     title: 'Adding Students & Bulk Upload Walkthrough',
     duration: '03:10',
     posterUrl: orig01,
