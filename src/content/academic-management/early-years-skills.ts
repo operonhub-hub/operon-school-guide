@@ -47,7 +47,7 @@ export const earlyYearsSkillsGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/prenursery-skills-assessment-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/EV34rYWU198',
     title: 'Early Years Skills Assessment Walkthrough',
     duration: '02:22',
     posterUrl: orig02,

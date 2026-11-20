@@ -45,7 +45,7 @@ export const assessmentsScoreEntryGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/assessments-score-entry-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/Qt9G2RYbQJE',
     title: 'Assessments & Score Entry Walkthrough',
     duration: '03:00',
     posterUrl: orig01,

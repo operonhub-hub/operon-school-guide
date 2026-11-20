@@ -50,7 +50,7 @@ export const profileAndSettingsGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/school-setup/profile-settings-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/EJ35q55TM44?start=10',
     title: 'Profile & School Settings Walkthrough',
     duration: '02:15',
     posterUrl: orig01,

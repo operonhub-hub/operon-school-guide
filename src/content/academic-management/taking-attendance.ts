@@ -40,7 +40,7 @@ export const takingAttendanceGuide: Guide = {
     },
   ],
   video: {
-    src: '/documentation/videos/academic-management/taking-attendance-walkthrough.mp4',
+    src: 'https://www.youtube.com/embed/RLDfiTIUbLI',
     title: 'Taking Attendance Walkthrough',
     duration: '01:52',
     posterUrl: orig01,
