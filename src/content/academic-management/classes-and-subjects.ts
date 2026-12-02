@@ -46,7 +46,7 @@ export const classesAndSubjectsGuide: Guide = {
     },
   ],
   video: {
-    src: 'https://www.youtube.com/embed/uFZWXOlIJRI',
+    src: 'https://www.youtube.com/embed/B8fb1yIaD8M',
     title: 'Classes & Subjects Setup Walkthrough',
     duration: '02:51',
     posterUrl: orig01,
